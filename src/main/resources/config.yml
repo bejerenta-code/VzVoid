@@ -1,0 +1,171 @@
+# ============================================================
+#  VzVoid - config.yml  (todo es editable, usa /vzvoid reload)
+#  Colores con &. Placeholders disponibles en textos:
+#  {player} {money} {kills} {hours} {renacer}
+#  {req_money} {req_kills} {req_hours} {req_renacer}
+#  {money_line} {kills_line} {hours_line}  (linea con ✅/❌ ya coloreada)
+# ============================================================
+
+# ---------------- REQUISITOS PARA ENTRAR ----------------
+requirements:
+  money:
+    enabled: true
+    amount: 250000
+    # Dejalo vacio para usar Vault. Si tu plugin de "monedas" es otro,
+    # pon aqui su placeholder de PlaceholderAPI, ej: "%coins_amount%"
+    placeholder: ""
+  kills:
+    enabled: true
+    amount: 50
+    # Vacio = estadistica de Minecraft (PLAYER_KILLS). O un placeholder.
+    placeholder: ""
+  hours:
+    enabled: true
+    amount: 15
+    # Vacio = estadistica de Minecraft (tiempo jugado). O un placeholder.
+    placeholder: ""
+    # Unidad que devuelve el placeholder: TICKS, SECONDS, MINUTES, HOURS
+    placeholder-unit: HOURS
+
+# Placeholder con el numero de renacer actual del jugador (para el Ojo de Ender)
+renacer:
+  placeholder: "%renacer_actual%"
+  # Renacer que se muestra en el Ojo de Ender
+  eye-required: 2
+  # Si quieres que ademas sea REQUISITO para entrar al portal:
+  require-to-enter: false
+  # Comandos al hacer click en la flecha cuando cumples todo.
+  # Se ejecutan desde la consola. CAMBIA este comando por el de tu plugin de renacer.
+  commands:
+    - "renacer {player}"
+  # Cerrar el panel al renacer
+  close-on-success: true
+
+# ---------------- PORTAL ----------------
+portal:
+  # Mundos donde funciona. Lista vacia = todos los mundos.
+  worlds: []
+  # Opcional: limitar a una zona (si tienes mas portales de nether en el server)
+  region:
+    enabled: false
+    world: "world"
+    min: { x: 0, y: 0, z: 0 }
+    max: { x: 0, y: 0, z: 0 }
+  # Bloquea el viaje normal al Nether al usar el portal
+  block-vanilla-teleport: true
+  # Segundos entre usos del portal por jugador
+  cooldown-seconds: 3
+  # Fuerza del empujon hacia atras al que no cumple (0 = desactivado)
+  knockback: 0.6
+
+# ---------------- TELEPORT ----------------
+teleport:
+  # CONSOLE o PLAYER
+  run-as: CONSOLE
+  # Comando de warp. Con Essentials: "warp void {player}" desde consola.
+  # Si usas run-as: PLAYER, pon "warp void"
+  command: "warp void {player}"
+  delay-ticks: 1
+
+# ---------------- MENSAJES ----------------
+messages:
+  prefix: "&5[Void] &r"
+  teleporting: "&aEntrando al Void..."
+  not-met: "&cNo cumples los requisitos para entrar al Void."
+  reload: "&aConfiguracion recargada."
+  no-permission: "&cNo tienes permiso."
+  only-players: "Solo jugadores."
+  renacer-not-met: "&cNo cumples los requisitos para renacer."
+  renacer-done: "&a¡Has renacido!"
+  usage: "&cUso: /vzvoid <reload|menu>"
+
+# Formato de cada requisito ({text} = texto de la linea)
+format:
+  ok: "&a{text} ✅"
+  fail: "&c{text} ❌"
+
+# Texto de cada requisito (para {money_line}, {kills_line}, {hours_line})
+lines:
+  money: "{req_money} monedas"
+  kills: "{req_kills} kills"
+  hours: "{req_hours} horas jugadas"
+  renacer: "Renacer #{req_renacer}"
+
+# Sonidos (nombre de Sound de Bukkit, o vacio para desactivar)
+sounds:
+  deny: "ENTITY_VILLAGER_NO"
+  success: "ENTITY_PLAYER_LEVELUP"
+  open: "BLOCK_ENDER_CHEST_OPEN"
+
+# ---------------- PANEL (GUI) ----------------
+menu:
+  title: "&5&lRequisitos del Void"
+  rows: 6
+  # Relleno
+  border:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+  filler:
+    material: BROWN_STAINED_GLASS_PANE
+    name: " "
+    # Zona interior (fila/columna empiezan en 0)
+    from-row: 1
+    to-row: 3
+    from-col: 1
+    to-col: 7
+
+  # Faro = progreso
+  progress:
+    slot: 19
+    material: BEACON
+    name: "&b&lTu Progreso"
+    lore:
+      - ""
+      - "&7Dinero: &6{money} &8/ &e{req_money}"
+      - "&7Kills: &c{kills} &8/ &e{req_kills}"
+      - "&7Horas jugadas: &a{hours} &8/ &e{req_hours}"
+      - ""
+      - "&7Necesitas cumplir todo para"
+      - "&7entrar al &5Void&7."
+
+  # Flecha = renacer (click para renacer)
+  renacer-item:
+    slot: 31
+    material: ARROW
+    name: "&d&lRenacer"
+    lore:
+      - ""
+      - "&7Requisitos:"
+      - " {money_line}"
+      - " {kills_line}"
+      - " {hours_line}"
+      - ""
+      - "{click_line}"
+    click-ok: "&e¡Click para renacer!"
+    click-fail: "&cAun no cumples los requisitos."
+
+  # Ojo de Ender = segundo renacer
+  eye:
+    slot: 23
+    material: ENDER_EYE
+    name-ok: "&aRenacer #{req_renacer} &7- &aCompletado"
+    name-fail: "&cRenacer #{req_renacer} &7- &cPendiente"
+    lore-ok:
+      - ""
+      - "&a✔ Ya completaste este renacer."
+      - ""
+      - "&7Renacer actual: &e#{renacer}"
+    lore-fail:
+      - ""
+      - "&c✘ Aun no completas este renacer."
+      - ""
+      - "&7Renacer actual: &e#{renacer}"
+      - "&7Necesitas: &e#{req_renacer}"
+
+  # Barrera = cerrar
+  close:
+    enabled: true
+    slot: 53
+    material: BARRIER
+    name: "&cCerrar"
+    lore: []

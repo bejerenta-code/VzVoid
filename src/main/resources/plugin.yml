@@ -1,0 +1,22 @@
+name: VzVoid
+version: ${project.version}
+main: me.vzvoid.VzVoid
+api-version: "1.20"
+author: Vz
+description: Portal al Void con requisitos y panel de progreso.
+softdepend: [Vault, PlaceholderAPI]
+commands:
+  vzvoid:
+    description: Comandos de VzVoid
+    usage: /vzvoid <reload|menu>
+    aliases: [void]
+permissions:
+  vzvoid.admin:
+    description: Permite usar /vzvoid reload
+    default: op
+  vzvoid.bypass:
+    description: Entrar al portal sin cumplir requisitos
+    default: op
+  vzvoid.menu:
+    description: Abrir el panel con /vzvoid menu
+    default: true
